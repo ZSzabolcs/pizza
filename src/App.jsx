@@ -3,9 +3,6 @@ import { BrowserRouter as Router, Routes, Route, Link, useParams } from 'react-r
 
 const API_BASE_URL = "https://pizza.sulla.hu/pizza";
 
-// ----------------------------------------------------
-// 1. KOMPONENS: PizzaDetails (Részletes oldal logikája)
-// ----------------------------------------------------
 function PizzaDetails() {
   const { id } = useParams();
   const [pizza, setPizza] = useState(null);
@@ -19,7 +16,6 @@ function PizzaDetails() {
     fetch(API_URL_ID)
       .then((response) => {
         if (!response.ok) {
-          // Ha az ID nem létezik, a szerver 404-et adhat vissza
           throw new Error(`A pizza ID ${id} nem található!`);
         }
         return response.json();
@@ -58,9 +54,6 @@ function PizzaDetails() {
   );
 }
 
-// ----------------------------------------------------
-// 2. KOMPONENS: PizzaList (Lista nézet logikája)
-// ----------------------------------------------------
 function PizzaList() {
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -85,12 +78,11 @@ function PizzaList() {
   return (
     <div style={listStyles.container}>
       {data.map(item => (
-        // Link a részletes oldalra: /pizza/id
         <Link to={`/pizza/${item.id}`} key={item.id} style={listStyles.cardLink}>
           <div style={listStyles.card}>
             <img src={item.image_url} alt={item.name} style={listStyles.image} />
             <h3>{item.name}</h3>
-            <p style={{fontSize: '0.9em', color: '#666'}}>Kattints a részletekért!</p>
+            <p style={{fontSize: '0.9em', color: '#464646ff'}}>Kattints a részletekért!</p>
           </div>
         </Link>
       ))}
@@ -98,16 +90,12 @@ function PizzaList() {
   );
 }
 
-
-// ----------------------------------------------------
-// 3. KOMPONENS: App (A fő router és navigáció)
-// ----------------------------------------------------
 function App() {
   return (
     <Router>
       <header style={appStyles.header}>
         <Link to="/" style={appStyles.navLink}>
-          <h1>🍕 Pizza Webshop</h1>
+          <h1>🍕 Pizza Webshop 🍕</h1>
         </Link>
       </header>
       <div style={appStyles.content}>
@@ -122,9 +110,6 @@ function App() {
 
 export default App;
 
-// ----------------------------------------------------
-// 4. STÍLUSOK (külön objektumokba szervezve)
-// ----------------------------------------------------
 const appStyles = {
     header: {
         backgroundColor: '#4A90E2',
